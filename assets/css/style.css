@@ -438,10 +438,12 @@ mark { background: none; color: var(--color-primary); }
 @media (max-width: 767px) {
   section { padding: var(--space-6) 0; }
   .section-head { margin-bottom: var(--space-4); }
-  .header-inner { padding-left: 12px; padding-right: 12px; }
+  .header-inner { padding: 16px 12px; }
   .nav-toggle { display: flex; }
+  .header-actions { gap: 8px; }
+  .btn-sm { padding: 8px 12px; font-size: 13px; }
   /* Wide wordmark logos otherwise collide with the header CTA + hamburger. */
-  .logo .brand-logo-img { height: 36px; }
+  .logo .brand-logo-img { height: 32px; }
   .header-nav {
     position: absolute; top: 100%; left: 0; right: 0; margin-left: 0;
     flex-direction: column; align-items: stretch; gap: 0;
