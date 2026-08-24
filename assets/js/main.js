@@ -68,8 +68,14 @@
         }
       });
     }, { threshold: 0.15 });
-    revealEls.forEach(function (el, i) {
-      el.style.setProperty('--stagger-i', i % 6);
+    var staggerCounters = new Map();
+    revealEls.forEach(function (el) {
+      var parent = el.parentElement;
+      var count = staggerCounters.get(parent) || 0;
+      if (el.classList.contains('reveal-stagger')) {
+        el.style.setProperty('--stagger-i', count % 6);
+        staggerCounters.set(parent, count + 1);
+      }
       io.observe(el);
     });
   }
